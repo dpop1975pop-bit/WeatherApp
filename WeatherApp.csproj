@@ -103,6 +103,19 @@
     <Compile Include="model\WeatherRecord.cs" />
     <Compile Include="model\WeatherRepository.cs" />
     <Compile Include="src\controller\WeatherController.cs" />
+    <Compile Include="src\test\TestDataGenerator.cs" />
+    <Compile Include="src\view\Form2.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="src\view\Form2.Designer.cs">
+      <DependentUpon>Form2.cs</DependentUpon>
+    </Compile>
+    <Compile Include="src\view\SourceDetailsForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="src\view\SourceDetailsForm.Designer.cs">
+      <DependentUpon>SourceDetailsForm.cs</DependentUpon>
+    </Compile>
     <Compile Include="src\view\MainForm.cs">
       <SubType>Form</SubType>
     </Compile>
@@ -118,6 +131,9 @@
     <Compile Include="src\view\LoginForm.Designer.cs">
       <DependentUpon>LoginForm.cs</DependentUpon>
     </Compile>
+    <EmbeddedResource Include="src\view\Form2.resx">
+      <DependentUpon>Form2.cs</DependentUpon>
+    </EmbeddedResource>
     <EmbeddedResource Include="src\view\MainForm.resx">
       <DependentUpon>MainForm.cs</DependentUpon>
     </EmbeddedResource>
@@ -132,6 +148,9 @@
     </Compile>
     <EmbeddedResource Include="src\view\LoginForm.resx">
       <DependentUpon>LoginForm.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="src\view\SourceDetailsForm.resx">
+      <DependentUpon>SourceDetailsForm.cs</DependentUpon>
     </EmbeddedResource>
     <None Include="packages.config" />
     <None Include="Properties\Settings.settings">

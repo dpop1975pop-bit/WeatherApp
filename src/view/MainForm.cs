@@ -6,8 +6,9 @@ using System.Data;
 using System.Net.Http;
 using System.Windows.Forms;
 using WeatherApp.controller;
-using WeatherApp.model;
 using WeatherApp.controller;
+using WeatherApp.model;
+using WeatherApp.view;
 namespace WeatherApp
 {
     public partial class Form1 : Form
@@ -157,6 +158,12 @@ namespace WeatherApp
             {
                 MessageBox.Show("Ошибка: " + ex.Message);
             }
+        }
+
+        private void btnOpenSources_Click(object sender, EventArgs e)
+        {
+            WeatherApp.view.Form2 sourcesForm = new WeatherApp.view.Form2();
+            sourcesForm.ShowDialog();
         }
     }
 }

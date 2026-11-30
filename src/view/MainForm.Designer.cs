@@ -33,6 +33,7 @@
             this.txtCityName = new System.Windows.Forms.TextBox();
             this.btnAddCity = new System.Windows.Forms.Button();
             this.btnCurrentWeather = new System.Windows.Forms.Button();
+            this.btnOpenSources = new System.Windows.Forms.Button();
             ((System.ComponentModel.ISupportInitialize)(this.dataGridView2)).BeginInit();
             this.SuspendLayout();
             // 
@@ -94,9 +95,20 @@
             this.btnCurrentWeather.UseVisualStyleBackColor = true;
             this.btnCurrentWeather.Click += new System.EventHandler(this.btnCurrentWeather_Click);
             // 
+            // btnOpenSources
+            // 
+            this.btnOpenSources.Location = new System.Drawing.Point(0, 267);
+            this.btnOpenSources.Name = "btnOpenSources";
+            this.btnOpenSources.Size = new System.Drawing.Size(180, 70);
+            this.btnOpenSources.TabIndex = 5;
+            this.btnOpenSources.Text = "Источники";
+            this.btnOpenSources.UseVisualStyleBackColor = true;
+            this.btnOpenSources.Click += new System.EventHandler(this.btnOpenSources_Click);
+            // 
             // Form1
             // 
             this.ClientSize = new System.Drawing.Size(840, 552);
+            this.Controls.Add(this.btnOpenSources);
             this.Controls.Add(this.btnCurrentWeather);
             this.Controls.Add(this.btnAddCity);
             this.Controls.Add(this.txtCityName);
@@ -121,6 +133,7 @@
         private System.Windows.Forms.TextBox txtCityName;
         private System.Windows.Forms.Button btnAddCity;
         private System.Windows.Forms.Button btnCurrentWeather;
+        private System.Windows.Forms.Button btnOpenSources;
     }
 }
 
