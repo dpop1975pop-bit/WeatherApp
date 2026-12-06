@@ -104,11 +104,11 @@
     <Compile Include="model\WeatherRepository.cs" />
     <Compile Include="src\controller\WeatherController.cs" />
     <Compile Include="src\test\TestDataGenerator.cs" />
-    <Compile Include="src\view\Form2.cs">
+    <Compile Include="src\view\SourcesForm.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="src\view\Form2.Designer.cs">
-      <DependentUpon>Form2.cs</DependentUpon>
+    <Compile Include="src\view\SourcesForm.Designer.cs">
+      <DependentUpon>SourcesForm.cs</DependentUpon>
     </Compile>
     <Compile Include="src\view\SourceDetailsForm.cs">
       <SubType>Form</SubType>
@@ -131,8 +131,8 @@
     <Compile Include="src\view\LoginForm.Designer.cs">
       <DependentUpon>LoginForm.cs</DependentUpon>
     </Compile>
-    <EmbeddedResource Include="src\view\Form2.resx">
-      <DependentUpon>Form2.cs</DependentUpon>
+    <EmbeddedResource Include="src\view\SourcesForm.resx">
+      <DependentUpon>SourcesForm.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="src\view\MainForm.resx">
       <DependentUpon>MainForm.cs</DependentUpon>

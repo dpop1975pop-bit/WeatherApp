@@ -162,7 +162,7 @@ namespace WeatherApp
 
         private void btnOpenSources_Click(object sender, EventArgs e)
         {
-            WeatherApp.view.Form2 sourcesForm = new WeatherApp.view.Form2();
+            WeatherApp.view.SourcesForm sourcesForm = new WeatherApp.view.SourcesForm();
             sourcesForm.ShowDialog();
         }
     }

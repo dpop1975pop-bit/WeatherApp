@@ -89,5 +89,20 @@ namespace WeatherApp.model
                 }
             }
         }
+            public DataTable GetAllSources()
+        {
+            using (NpgsqlConnection conn = db.GetConnection())
+            {
+                conn.Open();
+                string sql = "SELECT id, name, api_url, id_unit FROM sources;";
+                using (NpgsqlCommand cmd = new NpgsqlCommand(sql, conn))
+                using (NpgsqlDataAdapter adapter = new NpgsqlDataAdapter(cmd))
+                {
+                    DataTable dt = new DataTable();
+                    adapter.Fill(dt);
+                    return dt;
+                }
+            }
+        }
     }
 }

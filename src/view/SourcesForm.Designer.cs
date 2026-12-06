@@ -1,6 +1,6 @@
 ﻿namespace WeatherApp.view
 {
-    partial class Form2
+    partial class SourcesForm
     {
         /// <summary>
         /// Required designer variable.
@@ -51,6 +51,7 @@
             this.Controls.Add(this.dataGridViewSources);
             this.Name = "Form2";
             this.Text = "Источники погоды";
+            this.Load += new System.EventHandler(this.Form2_Load);
             ((System.ComponentModel.ISupportInitialize)(this.dataGridViewSources)).EndInit();
             this.ResumeLayout(false);
 

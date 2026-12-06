@@ -6,9 +6,9 @@ using WeatherApp.model;
 
 namespace WeatherApp.view
 {
-    public partial class Form2 : Form
+    public partial class SourcesForm : Form  //посмотреть что такое partial
     {
-        public Form2()
+        public SourcesForm() //переименовать форму 2 в нормальное название
         {
             InitializeComponent();
             LoadSources();
@@ -16,29 +16,18 @@ namespace WeatherApp.view
 
         private void LoadSources()
         {
-            DbConnection db = new DbConnection();
             try
             {
-                using (NpgsqlConnection conn = db.GetConnection())
-                {
-                    conn.Open();
-                    string sql = "SELECT id, name, api_url, id_unit FROM sources;";
-                    using (NpgsqlCommand cmd = new NpgsqlCommand(sql, conn))
-                    using (NpgsqlDataAdapter adapter = new NpgsqlDataAdapter(cmd))
-                    {
-                        DataTable dt = new DataTable();
-                        adapter.Fill(dt);
-                        dataGridViewSources.DataSource = dt;
-                    }
-                }
+                WeatherRepository repo = new WeatherRepository();
+                dataGridViewSources.DataSource = repo.GetAllSources();
             }
             catch (Exception ex)
             {
-                MessageBox.Show("Ошибка: " + ex.Message);
+                MessageBox.Show("Ошибка при загрузке источников: " + ex.Message);
             }
         }
 
-            private void dataGridViewSources_CellDoubleClick(object sender, DataGridViewCellEventArgs e)
+        private void dataGridViewSources_CellDoubleClick(object sender, DataGridViewCellEventArgs e) //разобраться что значит метод ob
         {
             if (e.RowIndex >= 0)
             {
@@ -50,6 +39,11 @@ namespace WeatherApp.view
                 SourceDetailsForm detailsForm = new SourceDetailsForm(name, url);
                 detailsForm.ShowDialog();
             }
+        }
+
+        private void Form2_Load(object sender, EventArgs e)
+        {
+
         }
     }
 }
