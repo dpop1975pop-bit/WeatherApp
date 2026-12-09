@@ -1,8 +1,10 @@
-﻿using System;
+﻿using Npgsql;
+using System;
+using System.Collections.Generic;
 using System.Data;
 using System.Windows.Forms;
-using Npgsql;
 using WeatherApp.model;
+using WeatherApp.src.model;
 
 namespace WeatherApp.view
 {
@@ -19,7 +21,8 @@ namespace WeatherApp.view
             try
             {
                 WeatherRepository repo = new WeatherRepository();
-                dataGridViewSources.DataSource = repo.GetAllSources();
+                List<Source> sources = repo.GetAllSources();
+                dataGridViewSources.DataSource = sources;
             }
             catch (Exception ex)
             {
@@ -27,15 +30,14 @@ namespace WeatherApp.view
             }
         }
 
-        private void dataGridViewSources_CellDoubleClick(object sender, DataGridViewCellEventArgs e) //разобраться что значит метод ob
+        private void dataGridViewSources_CellDoubleClick(object sender, DataGridViewCellEventArgs e)
         {
             if (e.RowIndex >= 0)
             {
-                // Берем данные из выбранной строки
-                string name = dataGridViewSources.Rows[e.RowIndex].Cells["name"].Value.ToString();
-                string url = dataGridViewSources.Rows[e.RowIndex].Cells["api_url"].Value.ToString();
+                // Берем данные из выбранной строки (теперь имена свойств из класса Source)
+                string name = dataGridViewSources.Rows[e.RowIndex].Cells["Name"].Value.ToString();
+                string url = dataGridViewSources.Rows[e.RowIndex].Cells["ApiUrl"].Value.ToString(); // <-- Изменили на ApiUrl
 
-                // Открываем карточку
                 SourceDetailsForm detailsForm = new SourceDetailsForm(name, url);
                 detailsForm.ShowDialog();
             }

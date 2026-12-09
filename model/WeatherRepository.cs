@@ -1,7 +1,8 @@
-﻿using System;
+﻿using Npgsql;
+using System;
 using System.Collections.Generic;
 using System.Data;
-using Npgsql;
+using WeatherApp.src.model;
 
 namespace WeatherApp.model
 {
@@ -89,20 +90,33 @@ namespace WeatherApp.model
                 }
             }
         }
-            public DataTable GetAllSources()
+        public List<Source> GetAllSources()
         {
+            List<Source> sourcesList = new List<Source>();
+
             using (NpgsqlConnection conn = db.GetConnection())
             {
                 conn.Open();
                 string sql = "SELECT id, name, api_url, id_unit FROM sources;";
                 using (NpgsqlCommand cmd = new NpgsqlCommand(sql, conn))
-                using (NpgsqlDataAdapter adapter = new NpgsqlDataAdapter(cmd))
+                using (NpgsqlDataReader reader = cmd.ExecuteReader())
                 {
-                    DataTable dt = new DataTable();
-                    adapter.Fill(dt);
-                    return dt;
+                    // Читаем каждую строку из базы и создаем объект
+                    while (reader.Read())
+                    {
+                        Source source = new Source
+                        {
+                            Id = reader.GetInt32(0),
+                            Name = reader.GetString(1),
+                            ApiUrl = reader.IsDBNull(2) ? null : reader.GetString(2), // Проверка на null
+                            IdUnit = reader.IsDBNull(3) ? (int?)null : reader.GetInt32(3)
+                        };
+                        sourcesList.Add(source);
+                    }
                 }
             }
+            return sourcesList;
         }
     }
 }
+        
