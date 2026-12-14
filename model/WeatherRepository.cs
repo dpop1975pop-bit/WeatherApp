@@ -90,7 +90,7 @@ namespace WeatherApp.model
                 }
             }
         }
-        public List<Source> GetAllSources()
+        public List<Source> GetAllSources()// создать новый класс
         {
             List<Source> sourcesList = new List<Source>();
 
@@ -111,7 +111,8 @@ namespace WeatherApp.model
                             ApiUrl = reader.IsDBNull(2) ? null : reader.GetString(2), // Проверка на null
                             IdUnit = reader.IsDBNull(3) ? (int?)null : reader.GetInt32(3)
                         };
-                        sourcesList.Add(source);
+                        sourcesList.Add(source); 
+     
                     }
                 }
             }
