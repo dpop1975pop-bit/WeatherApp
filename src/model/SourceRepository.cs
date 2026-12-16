@@ -6,13 +6,34 @@ using WeatherApp.model;
 
 namespace WeatherApp.src.model
 {
-    public class SourceRepository
+    public class SourceRepository 
     {
         private DbConnection db = new DbConnection();
+        // Метод валидации записи источника
+        private bool IsValid(Source source)
+        {
+            // 1. Проверяем, что сам объект не null
+            if (source == null) return false;
 
-        // 1. Метод по созданию нового источника (с проверкой)
+            // 2. Имя не пустое и не состоит из одних пробелов
+            if (string.IsNullOrWhiteSpace(source.Name)) return false;
+
+            // 3. URL заполнен и валиден (начинается с http/https и корректный формат)
+            if (string.IsNullOrWhiteSpace(source.ApiUrl)) return false;
+            if (!Uri.IsWellFormedUriString(source.ApiUrl, UriKind.Absolute)) return false;
+
+            // 4. Заполнены единицы измерения
+            if (source.IdUnit == null) return false;
+
+            return true;
+        }
+        // 1. Метод по созданию нового источника (с проверкой) 
         public void AddSource(Source source)
         {
+            // Вызываем валидацию
+            if (!IsValid(source))
+                throw new ArgumentException("Некорректные данные источника! Проверьте имя, URL и единицы измерения.");
+
             using (NpgsqlConnection conn = db.GetConnection())
             {
                 conn.Open();
@@ -20,7 +41,7 @@ namespace WeatherApp.src.model
                 using (NpgsqlCommand cmd = new NpgsqlCommand(sql, conn))
                 {
                     cmd.Parameters.AddWithValue("@name", source.Name);
-                    cmd.Parameters.AddWithValue("@url", source.ApiUrl); // Проверка уже прошла в свойстве класса
+                    cmd.Parameters.AddWithValue("@url", source.ApiUrl);
                     cmd.Parameters.AddWithValue("@unitId", source.IdUnit ?? (object)DBNull.Value);
                     cmd.ExecuteNonQuery();
                 }
@@ -30,6 +51,10 @@ namespace WeatherApp.src.model
         // 2. Метод по модификации (с проверкой)
         public void UpdateSource(Source source)
         {
+            // Вызываем валидацию
+            if (!IsValid(source))
+                throw new ArgumentException("Некорректные данные источника! Проверьте имя, URL и единицы измерения.");
+
             using (NpgsqlConnection conn = db.GetConnection())
             {
                 conn.Open();

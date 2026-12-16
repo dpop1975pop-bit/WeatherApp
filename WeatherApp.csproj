@@ -103,6 +103,7 @@
     <Compile Include="model\WeatherRecord.cs" />
     <Compile Include="model\WeatherRepository.cs" />
     <Compile Include="src\controller\WeatherController.cs" />
+    <Compile Include="src\model\Unit.cs" />
     <Compile Include="src\model\Source.cs" />
     <Compile Include="src\model\SourceRepository.cs" />
     <Compile Include="src\test\TestDataGenerator.cs" />
